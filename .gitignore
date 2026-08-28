@@ -1,0 +1,55 @@
+# Build output
+build/
+build-*/
+out/
+*.out
+*.o
+*.obj
+*.dll
+*.lib
+*.a
+*.so
+*.exe
+*.dSYM/
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+CPackConfig.cmake
+CPackSourceConfig.cmake
+_CPack_Packages/
+compile_commands.json
+
+# CMake user presets (per-developer local overrides, never commit)
+CMakeUserPresets.json
+
+# Install staging (build output, not workspace projects)
+/install/
+build/install/
+build-*/install/
+
+
+# VS Code
+.vscode/*
+
+# Visual Studio
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+# Neovim
+.cache/
+
+# Ninja
+.ninja_deps
+.ninja_log
+
+# macOS
+.DS_Store
+
+# Sanitizer / debug artifacts
+*.dSYM

@@ -1,0 +1,461 @@
+{
+    "version": 8,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 28,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "BUILD_TESTING": "ON"
+            }
+        },
+        {
+            "name": "windows-msvc-debug",
+            "displayName": "Debug (Windows MSVC)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "cl",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "windows-msvc-release",
+            "displayName": "Release (Windows MSVC)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "cl",
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "windows-msvc-testing",
+            "displayName": "Testing (Windows MSVC)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "cl",
+                "CMAKE_BUILD_TYPE": "Debug",
+                "BUILD_TESTING": "ON"
+            }
+        },
+        {
+            "name": "windows-msvc-asan",
+            "displayName": "ASan (Windows MSVC)",
+            "inherits": "base",
+            "cacheVariables": {
+                "ENABLE_ASAN": "ON",
+                "CMAKE_CXX_COMPILER": "cl",
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        },
+        {
+            "name": "windows-msvc-strict",
+            "displayName": "Strict (Windows MSVC)",
+            "inherits": "windows-msvc-debug",
+            "cacheVariables": {
+                "ENABLE_WARNINGS_AS_ERRORS": "ON"
+            }
+        },
+        {
+            "name": "windows-clang-cl-debug",
+            "displayName": "Debug (Windows clang-cl)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "clang-cl",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "windows-clang-cl-release",
+            "displayName": "Release (Windows clang-cl)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "clang-cl",
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "windows-clang-cl-strict",
+            "displayName": "Strict (Windows clang-cl)",
+            "inherits": "windows-clang-cl-debug",
+            "cacheVariables": {
+                "ENABLE_WARNINGS_AS_ERRORS": "ON"
+            }
+        },
+        {
+            "name": "linux-gcc-debug",
+            "displayName": "Debug (Linux gcc)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "g++-16",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "linux-clang-debug",
+            "displayName": "Debug (Linux clang)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "linux-clang-release",
+            "displayName": "Release (Linux clang)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "linux-clang-testing",
+            "displayName": "Testing (Linux clang)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_BUILD_TYPE": "Debug",
+                "BUILD_TESTING": "ON"
+            }
+        },
+        {
+            "name": "linux-clang-asan",
+            "displayName": "ASan (Linux clang)",
+            "inherits": "base",
+            "cacheVariables": {
+                "ENABLE_ASAN": "ON",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        },
+        {
+            "name": "linux-clang-ubsan",
+            "displayName": "UBSan (Linux clang)",
+            "inherits": "base",
+            "cacheVariables": {
+                "ENABLE_UBSAN": "ON",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        },
+        {
+            "name": "linux-clang-tsan",
+            "displayName": "TSan (Linux clang)",
+            "inherits": "base",
+            "cacheVariables": {
+                "ENABLE_TSAN": "ON",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+            }
+        },
+        {
+            "name": "linux-clang-strict",
+            "displayName": "Strict (Linux clang)",
+            "inherits": "linux-clang-debug",
+            "cacheVariables": {
+                "ENABLE_WARNINGS_AS_ERRORS": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "windows-msvc-debug",
+            "displayName": "Debug (Windows MSVC)",
+            "configurePreset": "windows-msvc-debug"
+        },
+        {
+            "name": "windows-msvc-release",
+            "displayName": "Release (Windows MSVC)",
+            "configurePreset": "windows-msvc-release"
+        },
+        {
+            "name": "windows-msvc-testing",
+            "displayName": "Testing (Windows MSVC)",
+            "configurePreset": "windows-msvc-testing"
+        },
+        {
+            "name": "windows-msvc-asan",
+            "displayName": "ASan (Windows MSVC)",
+            "configurePreset": "windows-msvc-asan"
+        },
+        {
+            "name": "windows-msvc-strict",
+            "displayName": "Strict (Windows MSVC)",
+            "configurePreset": "windows-msvc-strict"
+        },
+        {
+            "name": "windows-clang-cl-debug",
+            "displayName": "Debug (Windows clang-cl)",
+            "configurePreset": "windows-clang-cl-debug"
+        },
+        {
+            "name": "windows-clang-cl-release",
+            "displayName": "Release (Windows clang-cl)",
+            "configurePreset": "windows-clang-cl-release"
+        },
+        {
+            "name": "windows-clang-cl-strict",
+            "displayName": "Strict (Windows clang-cl)",
+            "configurePreset": "windows-clang-cl-strict"
+        },
+        {
+            "name": "linux-clang-debug",
+            "displayName": "Debug (Linux clang)",
+            "configurePreset": "linux-clang-debug"
+        },
+        {
+            "name": "linux-clang-release",
+            "displayName": "Release (Linux clang)",
+            "configurePreset": "linux-clang-release"
+        },
+        {
+            "name": "linux-clang-testing",
+            "displayName": "Testing (Linux clang)",
+            "configurePreset": "linux-clang-testing"
+        },
+        {
+            "name": "linux-clang-asan",
+            "displayName": "ASan (Linux clang)",
+            "configurePreset": "linux-clang-asan"
+        },
+        {
+            "name": "linux-clang-ubsan",
+            "displayName": "UBSan (Linux clang)",
+            "configurePreset": "linux-clang-ubsan"
+        },
+        {
+            "name": "linux-clang-tsan",
+            "displayName": "TSan (Linux clang)",
+            "configurePreset": "linux-clang-tsan"
+        },
+        {
+            "name": "linux-clang-strict",
+            "displayName": "Strict (Linux clang)",
+            "configurePreset": "linux-clang-strict"
+        },
+        {
+            "name": "linux-gcc-debug",
+            "displayName": "Debug (Linux gcc)",
+            "configurePreset": "linux-gcc-debug"
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "build-windows-msvc-debug",
+            "displayName": "Build Debug (Windows MSVC)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "windows-msvc-debug"
+                },
+                {
+                    "type": "build",
+                    "name": "windows-msvc-debug"
+                }
+            ]
+        },
+        {
+            "name": "build-windows-msvc-release",
+            "displayName": "Build Release (Windows MSVC)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "windows-msvc-release"
+                },
+                {
+                    "type": "build",
+                    "name": "windows-msvc-release"
+                }
+            ]
+        },
+        {
+            "name": "build-windows-msvc-testing",
+            "displayName": "Build Testing (Windows MSVC)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "windows-msvc-testing"
+                },
+                {
+                    "type": "build",
+                    "name": "windows-msvc-testing"
+                }
+            ]
+        },
+        {
+            "name": "build-windows-msvc-asan",
+            "displayName": "Build ASan (Windows MSVC)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "windows-msvc-asan"
+                },
+                {
+                    "type": "build",
+                    "name": "windows-msvc-asan"
+                }
+            ]
+        },
+        {
+            "name": "build-windows-msvc-strict",
+            "displayName": "Build Strict (Windows MSVC)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "windows-msvc-strict"
+                },
+                {
+                    "type": "build",
+                    "name": "windows-msvc-strict"
+                }
+            ]
+        },
+        {
+            "name": "build-windows-clang-cl-debug",
+            "displayName": "Build Debug (Windows clang-cl)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "windows-clang-cl-debug"
+                },
+                {
+                    "type": "build",
+                    "name": "windows-clang-cl-debug"
+                }
+            ]
+        },
+        {
+            "name": "build-windows-clang-cl-release",
+            "displayName": "Build Release (Windows clang-cl)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "windows-clang-cl-release"
+                },
+                {
+                    "type": "build",
+                    "name": "windows-clang-cl-release"
+                }
+            ]
+        },
+        {
+            "name": "build-windows-clang-cl-strict",
+            "displayName": "Build Strict (Windows clang-cl)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "windows-clang-cl-strict"
+                },
+                {
+                    "type": "build",
+                    "name": "windows-clang-cl-strict"
+                }
+            ]
+        },
+        {
+            "name": "build-linux-clang-debug",
+            "displayName": "Build Debug (Linux clang)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "linux-clang-debug"
+                },
+                {
+                    "type": "build",
+                    "name": "linux-clang-debug"
+                }
+            ]
+        },
+        {
+            "name": "build-linux-clang-release",
+            "displayName": "Build Release (Linux clang)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "linux-clang-release"
+                },
+                {
+                    "type": "build",
+                    "name": "linux-clang-release"
+                }
+            ]
+        },
+        {
+            "name": "build-linux-clang-testing",
+            "displayName": "Build Testing (Linux clang)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "linux-clang-testing"
+                },
+                {
+                    "type": "build",
+                    "name": "linux-clang-testing"
+                }
+            ]
+        },
+        {
+            "name": "build-linux-clang-asan",
+            "displayName": "Build ASan (Linux clang)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "linux-clang-asan"
+                },
+                {
+                    "type": "build",
+                    "name": "linux-clang-asan"
+                }
+            ]
+        },
+        {
+            "name": "build-linux-clang-ubsan",
+            "displayName": "Build UBSan (Linux clang)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "linux-clang-ubsan"
+                },
+                {
+                    "type": "build",
+                    "name": "linux-clang-ubsan"
+                }
+            ]
+        },
+        {
+            "name": "build-linux-clang-tsan",
+            "displayName": "Build TSan (Linux clang)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "linux-clang-tsan"
+                },
+                {
+                    "type": "build",
+                    "name": "linux-clang-tsan"
+                }
+            ]
+        },
+        {
+            "name": "build-linux-clang-strict",
+            "displayName": "Build Strict (Linux clang)",
+            "steps": [
+                {
+                    "type": "configure",
+                    "name": "linux-clang-strict"
+                },
+                {
+                    "type": "build",
+                    "name": "linux-clang-strict"
+                }
+            ]
+        }
+    ]
+}
