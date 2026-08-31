@@ -1,7 +1,8 @@
 #pragma once
 
+
 namespace pargarse {
 
-auto init() -> void;
+auto parse(int argc, char** argv) -> void;
 
 }

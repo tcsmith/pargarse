@@ -4,6 +4,7 @@ CompileFlags:
     - -fmodules-ts
     - -fmodule-mapper=*
     - -fdeps-format=*
+    - -freflection
 
 Diagnostics:
   UnusedIncludes: Strict
