@@ -47,7 +47,7 @@ option(ENABLE_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 add_library(pargarse_warnings INTERFACE)
 target_compile_options(pargarse_warnings INTERFACE
     "$<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/W4;/permissive->"
-    "$<$<AND:$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang,GNU>,$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>>:-Wall;-Wextra>"
+    "$<$<AND:$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang,GNU>,$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>>:-Wall;-Wextra;-Wno-missing-field-initializers>"
     "$<$<AND:$<BOOL:${ENABLE_WARNINGS_AS_ERRORS}>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:/WX>"
     "$<$<AND:$<BOOL:${ENABLE_WARNINGS_AS_ERRORS}>,$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang,GNU>,$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>>:-Werror>"
 )
